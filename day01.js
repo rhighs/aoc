@@ -15,5 +15,6 @@ const _c = (input, pwdMaker) => input.split("\n")
 
 const p1 = input => _c(input, (acc, _value, c, _times) => c + (acc === 0))
 const p2 = input => _c(input, (acc, value, c, times) => c + times + ((acc + value <= 0 || acc + value > 99) && acc != 0))
+
 console.log(p1(input));
 console.log(p2(input));
