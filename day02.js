@@ -2,8 +2,6 @@ require('./util.js');
 const fs = require("node:fs");
 const input = fs.readFileSync(0, "utf8").trim();
 
-const range = (start, end) =>
-  Array.from({ length: end - start }, (_, i) => i + start)
 const parseInput = input => 
   input.split(",").map(range => range.split("-").map(v => +v));
 

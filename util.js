@@ -1,3 +1,10 @@
+const fs = require("node:fs");
+
+global.range = (start, end) =>
+  Array.from({ length: end - start }, (_, i) => i + start)
+
+global.print = console.log
+
 Array.prototype.inspect = function (func) {
   return this.map(v => (func(v), v));
 }
@@ -29,3 +36,4 @@ Array.prototype.imin = function() {
 Array.prototype.sum = function() {
   return this.reduce((acc, v) => acc + v, 0);
 };
+
