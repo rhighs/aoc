@@ -1,9 +1,12 @@
-const fs = require("node:fs");
+const util = require("node:util");
 
 global.range = (start, end) =>
   Array.from({ length: end - start }, (_, i) => i + start)
 
-global.print = console.log
+global.print = (...args) =>
+  console.log(
+    ...args.map(arg => util.inspect(arg, { depth: Infinity, colors:  true}))
+  )
 
 Array.prototype.inspect = function (func) {
   return this.map(v => (func(v), v));
