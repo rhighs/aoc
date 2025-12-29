@@ -8,7 +8,7 @@ global.print = (...args) =>
     ...args.map(arg => util.inspect(arg, { depth: Infinity, colors:  true}))
   )
 
-Array.prototype.inspect = function (func) {
+Array.prototype.inspect = function (func = console.log) {
   return this.map(v => (func(v), v));
 }
 
@@ -18,6 +18,10 @@ Array.prototype.max = function() {
 
 Array.prototype.min = function() {
   return Math.min.apply(Math, this)
+}
+
+String.prototype.splitlines = function () {
+  return this.split(/\r?\n/)
 }
 
 Array.prototype.imax = function() {
@@ -38,5 +42,9 @@ Array.prototype.imin = function() {
 
 Array.prototype.sum = function() {
   return this.reduce((acc, v) => acc + v, 0);
+};
+
+Array.prototype.mul = function() {
+  return this.reduce((acc, v) => acc * v, 1);
 };
 
