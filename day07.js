@@ -57,7 +57,7 @@ const p2 = (input) => {
       }
     }
   }
-  print(beams[beams.length - 1].sum());
+  return beams[beams.length - 1].sum();
 };
 
 print(p1(input));
